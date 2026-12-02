@@ -5,31 +5,41 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#243b35">
   <meta name="description" content="基于同一套三房户型的六种全屋简装风格提案，含客餐厅、玄关、三个卧室、厨房、双卫和阳台。">
-  <title>家的六种可能 · 全屋简装提案</title>
+  <title>家的六种可能 · 家具重设计版</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23243b35'/%3E%3Cpath d='M9 20 20 10 31 20v12H9Z' fill='none' stroke='%23f6f3ec' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="furniture-study.css">
   <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="furniture-study.js" defer></script>
+  <script src="app.js?v=furniture-v3" defer></script>
 </head>
 <body>
-  <a class="skip" href="#explore">直接看效果图</a>
+  <a class="skip" href="#furniture-study">直接看家具重设计</a>
   <header class="header"><div class="header-inner">
     <a class="brand" href="#top" aria-label="家的提案首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5 28 15v13H4Z"/><path d="M12 28V18h8v10"/></svg><span>家的提案<small>HOME STUDIES</small></span></a>
-    <nav aria-label="主导航"><a href="#explore">看效果</a><a href="#plan">看户型</a><a href="#practical">怎么落地</a></nav>
+    <nav aria-label="主导航"><a href="#furniture-study">家具重设计</a><a href="#explore">全屋旧版</a><a href="#plan">户型</a></nav>
   </div></header>
   <main id="top">
     <section class="hero wrap">
-      <div class="hero-copy"><span class="eyebrow">同一户型 · 全屋风格研究</span><h1>六种风格，<br>每个房间都想好。</h1><p>不靠大拆大改，让材质、家具与日常生活<br class="desktop">一起，决定这个家的样子。</p>
-        <a class="primary" href="#explore">打开全屋方案</a>
-        <div class="stats"><span><b>6</b>种风格</span><span><b>24</b>张图板</span><span><b>10</b>个功能空间</span></div>
+      <div class="hero-copy"><span class="eyebrow">客厅重设计 · 家具组合对照</span><h1>六套客厅，<br>从家具开始区分。</h1><p>木框与圈椅、圆弧软包、低矮模块、卷扶手。<br class="desktop">沙发、茶几、柜体与灯具，分别重新选。</p>
+        <a class="primary" href="#furniture-study">看六套家具组合</a><br><a class="hero-secondary" href="#explore">查看上一版全屋参考</a>
+        <div class="stats"><span><b>6</b>套家具组合</span><span><b>24</b>张旧版全屋图</span><span><b>4</b>项家具识别点</span></div>
       </div>
-      <figure class="hero-visual"><button class="image-open" data-image="03_01" aria-label="放大现代原木客餐厅方案"><img src="assets/oak-public.webp" width="1536" height="1024" alt="现代原木风格客餐厅与玄关概念图板" fetchpriority="high"></button><figcaption><span>本页封面 · 现代原木</span><span>点击图板可放大</span></figcaption></figure>
+      <figure class="hero-visual"><button class="image-open" data-image="v3-chinese" aria-label="放大新中式家具组合"><img src="assets/v3-chinese-living.webp" width="1536" height="1024" alt="新中式家具重设计：明露木框双人沙发、圈椅、细长案几与电视长案" fetchpriority="high"></button><figcaption><span>家具重设计 · 新中式</span><span>点击可放大比较六套</span></figcaption></figure>
     </section>
     <div class="disclaimer wrap"><strong>先看这句</strong><p>这些是依据所给户型制作的 AI 风格意向图，不是实景改造复原或施工图。门窗、透视、柜体等可能有生成偏差；布局以原始户型和现场复尺为准，不能据效果图直接施工或下单。</p></div>
 
+    <section id="furniture-study" class="furniture-section wrap">
+      <div class="section-head"><div><span class="eyebrow">FURNITURE STUDIES · 新版</span><h2>看轮廓、看构造，也看怎样坐。</h2><p>每套列出四个可识别的家具点，并说明摆位意向。这是六种示例搭配，不代表一种风格只有一套标准答案。</p></div></div>
+      <div class="revision-note"><strong>本轮重做客厅</strong><p>六套客厅的主坐具、茶几、柜体、灯具与辅座组合已重新设计。卧室、厨房、双卫和阳台暂保留上一版，下方24张图单独标为旧版参考；不是全屋都已重绘。</p></div>
+      <div id="furniture-gallery" class="furniture-gallery" aria-label="六种不同家具语言的客厅组合"></div>
+      <p class="furniture-caveat">重点比较家具气质与组合。局部背景、门窗和比例仍为概念化呈现，原始户型图优先，不作为墙体、尺寸或施工条件的确认。</p>
+      <noscript><p>直接看新版：<a href="assets/v3-chinese-living.webp">新中式</a>、<a href="assets/v3-european-living.webp">轻欧式</a>、<a href="assets/v3-oak-living.webp">现代原木</a>、<a href="assets/v3-minimal-living.webp">现代简约</a>、<a href="assets/v3-american-living.webp">美式轻复古</a>、<a href="assets/v3-japanese-living.webp">日式清简</a>。</p></noscript>
+    </section>
+
     <section id="explore" class="explore wrap section">
-      <div class="section-head"><div><span class="eyebrow">STYLE EXPLORER</span><h2>先选喜欢的，再看全屋。</h2><p>可以完整看一种风格，也可以把同一个空间放在一起比较。</p></div><div class="mode-tabs" role="group" aria-label="浏览方式"><button class="active" data-mode="style" aria-pressed="true">按风格看全屋</button><button data-mode="room" aria-pressed="false">同空间比风格</button></div></div>
+      <div class="section-head"><div><span class="eyebrow"><span class="legacy-badge">上一版</span>FULL HOME REFERENCE</span><h2>浅色系全屋参考 · 原24张图。</h2><p>保留此前的全屋功能与空间参考。这部分尚未按新版家具语言重绘，可按风格或空间查看。</p></div><div class="mode-tabs" role="group" aria-label="浏览方式"><button class="active" data-mode="style" aria-pressed="true">按风格看全屋</button><button data-mode="room" aria-pressed="false">同空间比风格</button></div></div>
       <div id="styles" class="style-tabs" role="group" aria-label="选择装修风格"></div>
       <div id="style-note" class="style-note" aria-live="polite"></div>
       <div class="room-bar"><span>查看空间</span><div id="rooms" role="group" aria-label="选择空间"></div></div>

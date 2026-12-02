@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const data=window.HOME_DESIGN;
+  const furnitureStudy=window.FURNITURE_STUDY||{images:[]};
   const colors={chinese:['#a38967','#ece8db','#a8b5a5'],european:['#e5daca','#b7a997','#c7ae87'],oak:['#d4bb8d','#eee9dd','#b6bca6'],minimal:['#e6e3da','#bdc0b7','#4b514a'],american:['#e1d5bd','#a48257','#7d8b70'],japanese:['#d4c6a6','#eee9dc','#aca98e']};
   const copy={public:'用适中沙发和地毯聚合观影区，餐区与入户保持独立使用；四人餐桌不占主要通道。',bedrooms:'B作主卧、C作次卧、A作书房兼客房。三个房间分别呈现，床柜尺寸仍需按现场复核。',wet:'小厨房以简洁台面为主；客卫先满足基本功能，主卫研究紧凑淋浴，不做奢侈大浴缸。',balcony:'家政与休闲分在两端，中段留空。半开放状态、洗衣位和排水均为待现场确认的概念。'};
   const state={style:'chinese',room:'all',mode:'style',viewing:[],index:0};
@@ -9,7 +10,7 @@
   const findStyle=k=>data.styles.find(x=>x.key===k);
   const findBoard=k=>data.boards.find(x=>x.key===k);
   const galleryImages=()=>state.mode==='room'?data.images.filter(x=>x.board===state.room).sort((a,b)=>a.id.localeCompare(b.id)):data.images.filter(x=>x.style===state.style&&(state.room==='all'||x.board===state.room)).sort((a,b)=>a.id.localeCompare(b.id));
-  const labelOf=x=>x.id==='floorplan'?'原始户型图':findStyle(x.style).name+' · '+x.title;
+  const labelOf=x=>x.id==='floorplan'?'原始户型图':x.version==='v3'?'家具重设计 · '+x.name+' · '+x.tag:findStyle(x.style).name+' · '+x.title+'（上一版）';
   function render(){
     const style=findStyle(state.style), compare=state.mode==='room';
     $$('#styles button').forEach(b=>{b.classList.toggle('active',b.dataset.style===state.style);b.setAttribute('aria-pressed',String(b.dataset.style===state.style));});
@@ -31,8 +32,8 @@
     $('#previous-image').disabled=state.viewing.length<2;$('#next-image').disabled=state.viewing.length<2;
   }
   function openImage(id){
-    const x=id==='floorplan'?{id,src:'assets/floorplan.webp'}:data.images.find(x=>x.id===id);if(!x)return;
-    const visible=galleryImages();state.viewing=id==='floorplan'?[x]:visible.some(v=>v.id===id)?visible:[x];state.index=state.viewing.findIndex(v=>v.id===id);lastFocus=document.activeElement;updateViewer();dialog.showModal();document.body.style.overflow='hidden';$('#close-viewer').focus();
+    const x=id==='floorplan'?{id,src:'assets/floorplan.webp'}:furnitureStudy.images.find(x=>x.id===id)||data.images.find(x=>x.id===id);if(!x)return;
+    const visible=x.version==='v3'?furnitureStudy.images:galleryImages();state.viewing=id==='floorplan'?[x]:visible.some(v=>v.id===id)?visible:[x];state.index=state.viewing.findIndex(v=>v.id===id);lastFocus=document.activeElement;updateViewer();dialog.showModal();document.body.style.overflow='hidden';$('#close-viewer').focus();
   }
   function closeImage(){dialog.close();}
   function shift(n){state.index=(state.index+n+state.viewing.length)%state.viewing.length;updateViewer();}
@@ -51,5 +52,6 @@
   dialog.addEventListener('click',e=>{if(e.target===dialog)closeImage();});dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus();});
   document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft'){e.preventDefault();shift(-1);}if(e.key==='ArrowRight'){e.preventDefault();shift(1);}});
   try{const s=JSON.parse(sessionStorage.getItem('home-design-view'));if(s&&data.styles.some(v=>v.key===s.style)&&['style','room'].includes(s.mode)&&['all',...data.boards.map(v=>v.key)].includes(s.room)){Object.assign(state,s);if(state.mode==='room'&&state.room==='all')state.room='public';}}catch{}
+  $('#furniture-gallery').innerHTML=furnitureStudy.images.map(x=>`<article class="furniture-card"><button class="image-open" data-image="${x.id}" aria-label="放大${x.name}家具组合"><img src="${x.src}" width="${x.width}" height="${x.height}" loading="lazy" decoding="async" alt="${x.name}家具组合：${x.furniture.join('、')}"><span class="poster-hint">点击放大看家具</span></button><div class="furniture-card-copy"><div class="furniture-card-title"><h3>${x.name}</h3><span>客厅重设计</span></div><div class="furniture-tag">${x.tag}</div><ul class="furniture-list">${x.furniture.map(f=>`<li>${f}</li>`).join('')}</ul><p class="layout-note"><strong>摆位意向：</strong>${x.layout}</p></div></article>`).join('');
   render();
 })();
