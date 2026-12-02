@@ -1,0 +1,3 @@
+.style-button small{font-size:12px}.room-button,.directory-button{font-size:14px}
+@media(max-width:700px){.header nav{font-size:14px}.viewer-head{display:block;min-height:118px}.viewer-head>div:first-child{max-width:none}.viewer-actions{margin-top:9px;justify-content:flex-end}.viewer-actions button{font-size:14px;padding:6px 10px}.image-viewer{height:calc(100% - 178px)}.viewer-foot p{font-size:12px}}
+.style-tabs[hidden]{display:none!important}
