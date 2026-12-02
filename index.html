@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#243b35">
+  <meta name="description" content="基于同一套三房户型的六种全屋简装风格提案，含客餐厅、玄关、三个卧室、厨房、双卫和阳台。">
+  <title>家的六种可能 · 全屋简装提案</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23243b35'/%3E%3Cpath d='M9 20 20 10 31 20v12H9Z' fill='none' stroke='%23f6f3ec' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explore">直接看效果图</a>
+  <header class="header"><div class="header-inner">
+    <a class="brand" href="#top" aria-label="家的提案首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5 28 15v13H4Z"/><path d="M12 28V18h8v10"/></svg><span>家的提案<small>HOME STUDIES</small></span></a>
+    <nav aria-label="主导航"><a href="#explore">看效果</a><a href="#plan">看户型</a><a href="#practical">怎么落地</a></nav>
+  </div></header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy"><span class="eyebrow">同一户型 · 全屋风格研究</span><h1>六种风格，<br>每个房间都想好。</h1><p>不靠大拆大改，让材质、家具与日常生活<br class="desktop">一起，决定这个家的样子。</p>
+        <a class="primary" href="#explore">打开全屋方案</a>
+        <div class="stats"><span><b>6</b>种风格</span><span><b>24</b>张图板</span><span><b>10</b>个功能空间</span></div>
+      </div>
+      <figure class="hero-visual"><button class="image-open" data-image="03_01" aria-label="放大现代原木客餐厅方案"><img src="assets/oak-public.webp" width="1536" height="1024" alt="现代原木风格客餐厅与玄关概念图板" fetchpriority="high"></button><figcaption><span>本页封面 · 现代原木</span><span>点击图板可放大</span></figcaption></figure>
+    </section>
+    <div class="disclaimer wrap"><strong>先看这句</strong><p>这些是依据所给户型制作的 AI 风格意向图，不是实景改造复原或施工图。门窗、透视、柜体等可能有生成偏差；布局以原始户型和现场复尺为准，不能据效果图直接施工或下单。</p></div>
+
+    <section id="explore" class="explore wrap section">
+      <div class="section-head"><div><span class="eyebrow">STYLE EXPLORER</span><h2>先选喜欢的，再看全屋。</h2><p>可以完整看一种风格，也可以把同一个空间放在一起比较。</p></div><div class="mode-tabs" role="group" aria-label="浏览方式"><button class="active" data-mode="style" aria-pressed="true">按风格看全屋</button><button data-mode="room" aria-pressed="false">同空间比风格</button></div></div>
+      <div id="styles" class="style-tabs" role="group" aria-label="选择装修风格"></div>
+      <div id="style-note" class="style-note" aria-live="polite"></div>
+      <div class="room-bar"><span>查看空间</span><div id="rooms" role="group" aria-label="选择空间"></div></div>
+      <div class="gallery-status"><h3 id="gallery-heading">新中式 · 全屋方案</h3><span id="gallery-count" role="status" aria-live="polite"></span></div>
+      <div id="gallery" class="gallery"></div>
+      <noscript><p>请启用 JavaScript 使用风格切换。你也可以直接查看 <a href="assets/chinese-public.webp">新中式客餐厅</a>、<a href="assets/european-public.webp">轻欧式客餐厅</a>、<a href="assets/oak-public.webp">现代原木客餐厅</a>。</p></noscript>
+    </section>
+
+    <section id="plan" class="plan-section section"><div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">THE GIVEN PLAN</span><h2>先尊重户型，再安排生活。</h2><p>原始图北朝上。只讨论家具与表面做法，不据黑色墙线判断承重、也不提出拆墙。</p></div></div>
+      <div class="plan-grid"><figure class="plan-frame"><button class="image-open" data-image="floorplan" aria-label="放大原始户型图"><img src="assets/floorplan.webp" width="1440" height="1080" loading="lazy" alt="用户提供的原始三房两卫户型图，含房间编号与面积"></button><figcaption>用户提供的原图 · 面积标签不等于可直接采购的净尺寸</figcaption></figure>
+      <div class="plan-notes"><h3>这套房最值得做好的三件事</h3><div class="note-item"><span class="note-mark">分区</span><h4>大公共区不等于大沙发区</h4><p>46.6㎡标签包含客厅、餐区、入户与交通。客厅用适中的三人沙发、低电视柜和地毯形成小尺度聚合；北侧凹位安置四人餐桌。</p></div><div class="note-item"><span class="note-mark">留白</span><h4>三个卧室，按尺度做不同的事</h4><p>B约19㎡先作为主卧，C约12㎡作次卧，A约7.8㎡作书房兼客房。这是功能假设，不代表朋友家的实际居住人数或习惯。</p></div><div class="note-item"><span class="note-mark">保留</span><h4>厨卫不换位，阳台不并厅</h4><p>保留厨房、两卫及阳台的位置与原有开口。阳台是否封闭、能否设洗衣位均未知，图中的半开放处理仅为意向。</p></div></div></div>
+      <div class="room-directory"><h3>按房间直接找图</h3><div id="room-directory"></div></div>
+    </div></section>
+
+    <section id="practical" class="wrap section practical">
+      <div class="section-head"><div><span class="eyebrow">MAKE IT LIVABLE</span><h2>简装，把钱与空间留给日常。</h2><p>这是实施优先级，不是工程报价。先确认现状、住户需求和预算，再决定保留与更换。</p></div></div>
+      <div class="practical-grid">
+        <article><span class="small-tag">客餐厅与玄关</span><h3>靠家具分区，少做造型</h3><p>三人沙发先按约2.6m的级别选型，搭配成品电视柜、小茶几；餐桌先看约1.4×0.8m的四人款。入户鞋柜用浅柜与钥匙托盘，不能压住开门和通行位置。</p><p class="muted">上述仅为选型起点。最终按家具外框、座椅拉出与门扇范围复核。</p></article>
+        <article><span class="small-tag">三个卧室</span><h3>先留通道，再谈收纳量</h3><p>B可先试1.8m床，C先试1.5m床，A先试约1m客用床或日间床。C的横向宽度较紧，必须把床头厚度、床尾通道和柜门打开范围算进去，不照搬效果图。</p><p class="muted">小房间优先独立成品家具，不先做难拆的大榻榻米。</p></article>
+        <article><span class="small-tag">厨房与双卫</span><h3>空间小，先满足基本功能</h3><p>5.3㎡厨房先研究单侧或L形台面，冰箱位置另行复尺；2.9㎡客卫先保留便器、台盆、镜柜；4.7㎡主卫再核淋浴分隔是否可行。不硬塞浴缸或双台盆。</p><p class="muted">水电、防水、燃气、排水和通风须由现场专业人员确认。</p></article>
+        <article><span class="small-tag">阳台与全屋表面</span><h3>家政、休闲，两端分开</h3><p>洗衣区只在具备合规给排水、用电及防雨条件时设置；另一端可放一把轻单椅，中段留通行。全屋先统一墙面底色、木色和五金，旧地面状态好可研究保留。</p><p class="muted">不因效果图改变栏杆、封窗或原有墙垛，也不把室内材料直接用于露天区域。</p></article>
+      </div>
+      <div class="style-pick"><h3>如果只想先挑一个方向</h3><p><b>耐看、好搭配：</b>先看现代原木或现代简约。<b>喜欢雅致东方感：</b>看新中式。<b>喜欢奶油白与曲线：</b>看轻欧式。<b>喜欢一点故事感：</b>看美式轻复古。<b>喜欢轻巧、安静：</b>看日式清简。最终用同一套预算和实物小样比较，不靠效果图判断真实造价。</p></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>家的六种可能</span><p>基于用户提供的户型参考 · 2026.12.02 · 内置图像生成工具制作<br>风格概念仅供沟通，不代替量房、专业设计与施工审核。</p><a href="#top">回到顶部</a></div></footer>
+  <dialog id="lightbox" aria-label="效果图大图查看器"><div class="viewer-head"><div><h2 id="viewer-title">效果图</h2><span id="viewer-index"></span></div><div class="viewer-actions"><button id="zoom-button" aria-pressed="false">查看细节</button><a id="original-link" href="assets/floorplan.webp" target="_blank" rel="noopener">新页原图</a><button id="close-viewer" aria-label="关闭大图">关闭</button></div></div><div id="image-viewer" class="image-viewer"><img id="viewer-image" alt=""></div><div class="viewer-foot"><button id="previous-image">上一张</button><p>键盘方向键切换 · Esc关闭</p><button id="next-image">下一张</button></div></dialog>
+</body></html>
